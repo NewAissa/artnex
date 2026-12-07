@@ -1,0 +1,126 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ show.filmName }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/show-details.css') }}">
+{% endblock %}
+
+{% block body %}
+    {% for msg in app.flashes('notice') %}
+        <div class="flash flash-success">{{ msg }}</div>
+    {% endfor %}
+    {% for msg in app.flashes('error') %}
+        <div class="flash flash-error">{{ msg }}</div>
+    {% endfor %}
+
+    {# ================= Production information ================= #}
+    <section class="details-hero">
+        <div class="details-poster">
+            {% if show.image %}
+                <img src="{{ asset('images/' ~ show.image) }}" alt="{{ show.filmName }}">
+            {% else %}
+                <div class="show-card__placeholder"><span>ARTNEX</span></div>
+            {% endif %}
+        </div>
+
+        <div class="details-info">
+            <span class="badge">{{ show.type }}</span>
+            <h1>{{ show.filmName }}</h1>
+
+            <ul class="details-facts">
+                <li><small>Release date</small><strong>{{ show.appearedAt|date('d F Y') }}</strong></li>
+                <li><small>Genre</small><strong>{{ show.genre }}</strong></li>
+                <li><small>Cast &amp; crew</small><strong>{{ listCasts|length }} member{{ listCasts|length == 1 ? '' : 's' }}</strong></li>
+            </ul>
+
+            <h3 class="details-story-title">Synopsis</h3>
+            <p class="details-story">{{ show.story }}</p>
+
+            <div class="details-actions">
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a class="btn btn-outline" href="{{ path('show_edit', {id: show.id}) }}">Edit production</a>
+                    <form method="post" action="{{ path('show_remove', {id: show.id}) }}"
+                          onsubmit="return confirm('Delete {{ show.filmName|e('js') }} and all its cast members?');">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete_show' ~ show.id) }}">
+                        <button type="submit" class="btn btn-danger">Delete production</button>
+                    </form>
+                {% endif %}
+                <a class="btn btn-outline" href="{{ path('show_index') }}">&laquo; Back to productions</a>
+            </div>
+        </div>
+    </section>
+
+    {# ================= CAST & CREW ================= #}
+    {% set departments = {
+        'Cast': ['Actor', 'Actress'],
+        'Direction': ['Director', 'Assistant Director'],
+        'Cinematography': ['Cinematographer', 'Camera Operator'],
+        'Photography': ['Photographer'],
+        'Editing': ['Film Editor', 'Assistant Editor'],
+        'Soundtrack & Sound': ['Sound Designer', 'Soundtrack Composer', 'Sound Engineer'],
+        'Production': ['Producer', 'Executive Producer', 'Production Manager'],
+        'Other': ['Screenwriter', 'Costume Designer', 'Makeup Artist', 'Other']
+    } %}
+
+    <section class="crew-section">
+        <div class="crew-header">
+            <h2>CAST &amp; CREW</h2>
+            {% if is_granted('ROLE_ADMIN') %}
+                <a class="btn btn-add-cast" href="{{ path('cast_add', {id: show.id}) }}">+ ADD CAST MEMBER</a>
+            {% endif %}
+        </div>
+
+        {% if listCasts is empty %}
+            <div class="empty-state">
+                <p>No cast or crew member yet for this production.</p>
+            </div>
+        {% else %}
+            {% for department, specialties in departments %}
+                {% set members = listCasts|filter(c => c.specialty in specialties) %}
+                {% if members|length > 0 %}
+                    <div class="department">
+                        <h3 class="department__title">
+                            {{ department }}
+                            <span class="department__count">{{ members|length }}</span>
+                        </h3>
+
+                        <div class="crew-grid">
+                            {% for cast in members %}
+                                <div class="crew-member">
+                                    <div class="crew-circle">
+                                        <div class="crew-circle__inner">
+                                            {% if cast.image %}
+                                                <img src="{{ asset('images/' ~ cast.image) }}" alt="{{ cast.fullName }}">
+                                            {% else %}
+                                                <span class="crew-circle__initial">{{ cast.fullName|slice(0, 1)|upper }}</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+
+                                    <p class="crew-name">{{ cast.fullName }}</p>
+                                    <p class="crew-specialty">{{ cast.specialty }}</p>
+                                    <p class="crew-meta">{{ cast.nationality }}</p>
+
+                                    {% if is_granted('ROLE_ADMIN') %}
+                                        <p class="crew-salary">Salary: {{ cast.salary|number_format(2, '.', ',') }} DT</p>
+
+                                        <div class="crew-actions">
+                                            <a class="btn btn-outline btn-sm" href="{{ path('cast_edit', {id: cast.id}) }}">Edit</a>
+                                            <form method="post" action="{{ path('cast_remove', {id: cast.id}) }}"
+                                                  onsubmit="return confirm('Are you sure to delete {{ cast.fullName|e('js') }}?');">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('delete_cast' ~ cast.id) }}">
+                                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                            </form>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    </section>
+{% endblock %}

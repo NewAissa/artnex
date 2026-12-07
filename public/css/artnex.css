@@ -1,0 +1,743 @@
+/* =====================================================
+   ARTNEX visual identity (colors sampled from the logo)
+   ===================================================== */
+:root {
+  --purple: #4B1D96;
+  --purple-dark: #36126E;
+  --purple-light: #6A2BBE;
+  --purple-soft: #ECE3F8;
+  --orange: #FC8454;
+  --orange-light: #FC9C54;
+  --orange-soft: #FEE0CF;
+  --peach: #F4A27A;
+  --cream: #FFF8EE;
+  --cream-dark: #FCEBD6;
+  --ink: #2B1B45;
+  --muted: #7A6A92;
+  --radius: 18px;
+  --brand-gradient: linear-gradient(135deg, var(--purple) 0%, var(--orange) 100%);
+  --peach-gradient: linear-gradient(180deg, #FFF3E8 0%, #FFE0CB 55%, #FDC7A5 100%); /* NEW */
+  --logo-height: 84px; /* NEW: change this value to resize the logo */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex; flex-direction: column; min-height: 100vh; margin: 0; font-family: 'Poppins', Arial, sans-serif; color: var(--ink); background: radial-gradient(circle at 10% 6%, rgba(252, 132, 84, 0.13), transparent 40%), radial-gradient(circle at 92% 18%, rgba(75, 29, 150, 0.08), transparent 45%), linear-gradient(160deg, #FFFBF3 0%, #FDEFD9 55%, #F9E4D2 100%); background-attachment: fixed;
+}
+
+a {
+  color: var(--purple);
+}
+
+/* =============== Layout =============== */
+.container {
+  flex: 1; width: 100%; max-width: 1200px; padding: 32px 20px 56px; margin: 0 auto;
+}
+
+/* =============== Navigation bar =============== */
+.artnex-nav {
+  position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 6px 32px; /* CHANGED: slightly tighter so the bigger logo fits well */
+  background: rgba(255, 248, 238, 0.93); box-shadow: 0 4px 18px rgba(75, 29, 150, 0.07); backdrop-filter: blur(8px);
+}
+
+.artnex-nav::after {
+  content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 3px; background: var(--brand-gradient);
+}
+
+.brand {
+  display: flex; align-items: center; text-decoration: none;
+}
+
+.brand__logo {
+  display: block; width: auto; height: var(--logo-height);
+} /* CHANGED */
+
+.nav-links {
+  display: flex; align-items: center; gap: 6px;
+}
+
+.nav-links a {
+  padding: 8px 18px; border-radius: 999px; font-size: 0.92rem; font-weight: 500; letter-spacing: 0.03em; text-decoration: none; color: var(--purple-dark); transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--purple-dark); background: var(--orange-soft);
+}
+
+.nav-links a.active {
+  color: #fff; background: var(--purple);
+}
+
+.nav-links a.nav-logout {
+  border: 1.5px solid var(--orange); margin-left: 8px; color: #C9592B;
+}
+
+.nav-links a.nav-logout:hover {
+  color: #fff; background: var(--orange);
+}
+
+.nav-toggle {
+  display: none; padding: 6px 12px; border: 1.5px solid var(--purple); border-radius: 10px; font-size: 1.3rem; color: var(--purple); background: transparent; cursor: pointer;
+}
+
+/* =============== Footer =============== */
+.artnex-footer {
+  padding: 20px; border-top: 1px solid rgba(75, 29, 150, 0.12); font-size: 0.78rem; letter-spacing: 0.12em; text-align: center; text-transform: uppercase; color: var(--muted);
+}
+
+.artnex-footer__sep {
+  margin: 0 10px; color: var(--orange);
+}
+
+/* =============== Page header =============== */
+.page-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px;
+}
+
+.page-header h1 {
+  margin: 0; font-size: 2rem; letter-spacing: 0.04em; color: var(--purple);
+}
+
+.page-subtitle {
+  margin: 4px 0 0; font-size: 0.9rem; color: var(--muted);
+}
+
+.section-title {
+  margin: 40px 0 16px; font-size: 0.95rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--purple-dark);
+}
+
+/* =============== Buttons =============== */
+.btn {
+  display: inline-block; padding: 10px 22px; border: 1.5px solid transparent; border-radius: 999px; font-family: inherit; font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: all 0.2s ease; cursor: pointer;
+}
+
+.btn-sm {
+  padding: 6px 14px; font-size: 0.8rem;
+}
+
+.btn-primary {
+  color: #fff; background: var(--purple);
+}
+
+.btn-primary:hover {
+  background: var(--orange);
+}
+
+.btn-outline {
+  border-color: var(--purple); color: var(--purple); background: transparent;
+}
+
+.btn-outline:hover {
+  color: #fff; background: var(--purple);
+}
+
+.btn-danger {
+  border-color: #E4A59E; color: #C0392B; background: transparent;
+}
+
+.btn-danger:hover {
+  border-color: #C0392B; color: #fff; background: #C0392B;
+}
+
+/* =============== Flash messages =============== */
+.flash {
+  padding: 12px 18px; border-radius: 12px; margin-bottom: 20px; font-size: 0.9rem; transition: opacity 0.5s ease;
+}
+
+.flash-success {
+  border: 1px solid var(--purple); color: var(--purple-dark); background: var(--purple-soft);
+}
+
+.flash-error {
+  border: 1px solid #E4A59E; color: #A93226; background: #FDECEA;
+}
+
+/* =============== Production cards =============== */
+.show-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 28px;
+}
+
+.show-card {
+  display: flex; overflow: hidden; flex-direction: column; border: 1.5px solid var(--purple); border-radius: var(--radius); background: linear-gradient(180deg, #FFFDF8 0%, var(--cream-dark) 100%); box-shadow: 0 6px 18px rgba(75, 29, 150, 0.12); transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.show-card:hover {
+  border-color: var(--orange); box-shadow: 0 14px 30px rgba(252, 132, 84, 0.3); transform: translateY(-6px);
+}
+
+.show-card__media {
+  display: block; overflow: hidden; height: 320px; background: var(--purple-soft);
+}
+
+.show-card__media img {
+  display: block; width: 100%; height: 100%; transition: transform 0.4s ease; object-fit: cover;
+}
+
+.show-card:hover .show-card__media img {
+  transform: scale(1.04);
+}
+
+.show-card__placeholder {
+  display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; background: var(--brand-gradient);
+}
+
+.show-card__placeholder span {
+  font-size: 1.6rem; font-weight: 700; letter-spacing: 0.25em; color: rgba(255, 255, 255, 0.92);
+}
+
+.show-card__body {
+  display: flex; flex: 1; flex-direction: column; padding: 18px;
+}
+
+.badge {
+  align-self: flex-start; padding: 3px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #A5521B; background: var(--orange-soft);
+}
+
+.show-card__title {
+  margin: 10px 0 4px; font-size: 1.2rem; color: var(--purple-dark);
+}
+
+.show-card__meta {
+  margin: 0 0 8px; font-size: 0.82rem; color: var(--muted);
+}
+
+.show-card__story {
+  display: -webkit-box; overflow: hidden; margin: 0 0 16px; font-size: 0.88rem; line-height: 1.5; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+}
+
+.show-card__actions {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto;
+}
+
+.show-card__actions form {
+  margin: 0;
+}
+
+.empty-state {
+  padding: 60px 20px; border: 1.5px dashed var(--purple); border-radius: var(--radius); text-align: center; color: var(--muted);
+}
+
+/* =============== Pagination =============== */
+.pagination {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 40px;
+}
+
+.pagination a,
+.pagination span {
+  min-width: 40px; padding: 8px 14px; border: 1.5px solid var(--purple); border-radius: 999px; font-size: 0.9rem; font-weight: 500; text-align: center; text-decoration: none; color: var(--purple); background: #FFFDF8; transition: all 0.2s ease;
+}
+
+.pagination a:hover {
+  border-color: var(--orange); color: #fff; background: var(--orange);
+}
+
+.pagination .active {
+  font-weight: 700; color: #fff; background: var(--purple);
+}
+
+.pagination .disabled {
+  border-color: var(--muted); color: var(--muted); opacity: 0.4;
+}
+
+/* =============== Forms (add / edit) =============== */
+.form-page {
+  max-width: 720px; margin: 0 auto;
+}
+
+.form-card {
+  padding: 34px; border: 1.5px solid var(--purple); border-radius: var(--radius); background: linear-gradient(180deg, #FFFDF8 0%, var(--cream-dark) 100%); box-shadow: 0 10px 28px rgba(75, 29, 150, 0.13);
+}
+
+.form-card h1 {
+  margin: 0 0 4px; font-size: 1.7rem; color: var(--purple);
+}
+
+.form-subtitle {
+  margin: 0 0 24px; font-size: 0.9rem; color: var(--muted);
+}
+
+/* Symfony renders: form > div (root) > div (one row per field) */
+.form-card form > div > div {
+  margin-bottom: 18px;
+}
+
+.form-card label {
+  display: block; margin-bottom: 6px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; color: var(--purple-dark);
+}
+
+.form-card input[type="text"],
+.form-card input[type="number"],
+.form-card input[type="date"],
+.form-card select,
+.form-card textarea {
+  width: 100%; padding: 11px 14px; border: 1.5px solid rgba(75, 29, 150, 0.35); border-radius: 12px; font-family: inherit; font-size: 0.95rem; color: var(--ink); background: #fff; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-card textarea {
+  resize: vertical;
+}
+
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+  border-color: var(--orange); box-shadow: 0 0 0 4px rgba(252, 132, 84, 0.2); outline: none;
+}
+
+.form-card input[type="file"] {
+  width: 100%; padding: 12px; border: 1.5px dashed var(--purple); border-radius: 12px; font-family: inherit; font-size: 0.85rem; background: #fff;
+}
+
+.form-card input[type="file"]::file-selector-button {
+  padding: 7px 16px; border: none; border-radius: 999px; margin-right: 12px; font-family: inherit; font-weight: 600; color: #fff; background: var(--purple); transition: background 0.2s ease; cursor: pointer;
+}
+
+.form-card input[type="file"]::file-selector-button:hover {
+  background: var(--orange);
+}
+
+/* validation errors */
+.form-card ul {
+  padding: 0; margin: 6px 0 0; font-size: 0.82rem; list-style: none; color: #A93226;
+}
+
+.form-card button[type="submit"] {
+  padding: 12px 34px; border: none; border-radius: 999px; font-family: inherit; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.06em; color: #fff; background: var(--purple); transition: background 0.2s ease, transform 0.2s ease; cursor: pointer;
+}
+
+.form-card button[type="submit"]:hover {
+  background: var(--orange); transform: translateY(-2px);
+}
+
+/* =====================================================
+   NEW: ARTNEX select lists (Type, Specialty, Production)
+   ===================================================== */
+
+/* The closed field: soft white-to-peach gradient and an orange border */
+.form-card select {
+  border-color: rgba(252, 132, 84, 0.7); background: linear-gradient(180deg, #FFFFFF 0%, #FFEEE2 100%); cursor: pointer;
+}
+
+.form-card select:hover {
+  border-color: var(--orange);
+}
+
+/* Fallback for browsers without customizable selects (Firefox, Safari, older Chrome):
+   the native list stays, but its options take the peach / ARTNEX colors */
+.form-card select option,
+.form-card select optgroup {
+  font-family: inherit; color: var(--ink); background: #FFF1E6;
+}
+
+.form-card select optgroup {
+  font-weight: 700; color: var(--purple-dark);
+}
+
+.form-card select option {
+  font-weight: 400;
+}
+
+/* Chrome / Edge 135+: fully styled field AND popup list */
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+
+  .form-card select {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+
+  /* the arrow, in brand purple, flips when the list is open */
+  .form-card select::picker-icon {
+    content: "\25BE"; font-size: 1.1rem; color: var(--purple); transition: rotate 0.2s ease;
+  }
+
+  .form-card select:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  /* the popup list: rounded, peach gradient, orange border, violet shadow */
+  ::picker(select) {
+    top: calc(anchor(bottom) + 8px); min-width: anchor-size(width); max-height: 320px; padding: 8px; border: 1.5px solid var(--orange); border-radius: 20px; background: var(--peach-gradient); box-shadow: 0 18px 40px rgba(75, 29, 150, 0.2);
+  }
+
+  /* every option: rounded, brand gradient on hover */
+  select option {
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; font-size: 0.95rem; font-weight: 500; color: var(--ink); background: transparent; transition: background 0.15s ease, color 0.15s ease; cursor: pointer;
+  }
+
+  select option:checked {
+    font-weight: 600; color: var(--purple-dark); background: rgba(75, 29, 150, 0.12);
+  }
+
+  select option:hover,
+  select option:focus {
+    color: #fff; background: var(--brand-gradient);
+  }
+
+  select option::checkmark {
+    content: "\2713"; margin-left: auto; color: var(--orange);
+  }
+
+  select option:hover::checkmark,
+  select option:focus::checkmark {
+    color: #fff;
+  }
+
+  /* department names in the Specialty list (Cast, Direction, ...) */
+  select optgroup {
+    padding-top: 6px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--purple-dark); background: transparent;
+  }
+}
+
+.current-image {
+  display: flex; align-items: center; gap: 16px; padding: 12px; border: 1px solid rgba(75, 29, 150, 0.2); border-radius: 14px; margin-bottom: 22px; font-size: 0.82rem; color: var(--muted); background: #fff;
+}
+
+.current-image img {
+  width: 80px; height: 110px; border: 1.5px solid var(--purple); border-radius: 10px; object-fit: cover;
+}
+
+.current-image--round img {
+  width: 90px; height: 90px; border-radius: 50%;
+}
+
+.back-link {
+  display: inline-block; margin-top: 18px; font-size: 0.9rem; text-decoration: none; color: var(--purple);
+}
+
+.back-link:hover {
+  color: var(--orange);
+}
+
+/* =============== Dashboard =============== */
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px;
+}
+
+.stat-card {
+  display: flex; flex-direction: column; gap: 4px; padding: 22px; border: 1.5px solid var(--purple); border-radius: var(--radius); background: linear-gradient(180deg, #FFFDF8 0%, var(--cream-dark) 100%); box-shadow: 0 6px 18px rgba(75, 29, 150, 0.1); transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.stat-card:hover {
+  border-color: var(--orange); transform: translateY(-4px);
+}
+
+.stat-card__number {
+  font-size: 2.2rem; font-weight: 700; line-height: 1.1; color: var(--purple);
+}
+
+.stat-card__label {
+  font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+}
+
+.stat-card--main {
+  border-color: transparent; background: var(--brand-gradient);
+}
+
+.stat-card--main .stat-card__number,
+.stat-card--main .stat-card__label {
+  color: #fff;
+}
+
+.latest-list {
+  display: grid; gap: 14px; padding: 0; margin: 0; list-style: none;
+}
+
+.latest-list a {
+  display: flex; align-items: center; gap: 16px; padding: 12px 18px; border: 1.5px solid var(--purple); border-radius: var(--radius); text-decoration: none; color: var(--ink); background: #FFFDF8; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.latest-list a:hover {
+  border-color: var(--orange); box-shadow: 0 8px 20px rgba(252, 132, 84, 0.22); transform: translateX(4px);
+}
+
+.latest-list__thumb {
+  overflow: hidden; flex: 0 0 52px; width: 52px; height: 70px; border-radius: 10px; background: var(--brand-gradient);
+}
+
+.latest-list__thumb img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+}
+
+.latest-list__placeholder {
+  display: block; width: 100%; height: 100%;
+}
+
+.latest-list__text {
+  display: flex; flex: 1; flex-direction: column;
+}
+
+.latest-list__text strong {
+  color: var(--purple-dark);
+}
+
+.latest-list__text small {
+  color: var(--muted);
+}
+
+.latest-list__count {
+  padding: 3px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; color: #A5521B; background: var(--orange-soft);
+}
+
+/* =============== Responsive =============== */
+
+@media (max-width: 760px) {
+  :root {
+    --logo-height: 62px;
+  }
+
+  .artnex-nav {
+    padding: 6px 16px;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute; top: 100%; right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 4px; padding: 14px 16px 18px; border-bottom: 3px solid var(--orange); background: rgba(255, 248, 238, 0.98); box-shadow: 0 12px 20px rgba(75, 29, 150, 0.1);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    text-align: center;
+  }
+
+  .nav-links a.nav-logout {
+    margin-left: 0;
+  }
+
+  .page-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .form-card {
+    padding: 22px;
+  }
+
+  .latest-list__count {
+    display: none;
+  }
+}
+
+/* =====================================================
+   ARTNEX — COMPLETE CUSTOM DATEPICKER
+   No native blue dropdowns
+   ===================================================== */
+
+/* Main calendar panel */
+.flatpickr-calendar {
+  overflow: visible !important; box-sizing: border-box !important; width: 320px !important; max-width: calc(100vw - 24px) !important; padding: 8px !important; border: 1.5px solid var(--purple) !important; border-radius: 22px !important; font-family: 'Poppins', sans-serif !important; background: var(--cream) !important; box-shadow: 0 14px 35px rgba(75, 29, 150, 0.16) !important;
+}
+
+/* Remove default calendar arrows */
+.flatpickr-calendar.arrowTop::before,
+.flatpickr-calendar.arrowTop::after,
+.flatpickr-calendar.arrowBottom::before,
+.flatpickr-calendar.arrowBottom::after {
+  display: none !important;
+}
+
+/* All calendar surfaces */
+.flatpickr-months,
+.flatpickr-month,
+.flatpickr-weekdays,
+.flatpickr-innerContainer,
+.flatpickr-rContainer,
+.flatpickr-days {
+  background: var(--cream) !important;
+}
+
+/* =====================================================
+   HEADER — MONTH + YEAR + ARROWS
+   ===================================================== */
+
+.flatpickr-months {
+  position: relative !important; display: flex !important; justify-content: center !important; align-items: center !important; height: 54px !important; padding: 4px 34px !important;
+}
+
+.flatpickr-month {
+  position: relative !important; display: flex !important; overflow: visible !important; align-items: center !important; height: 46px !important;
+}
+
+.flatpickr-current-month {
+  position: relative !important; left: 0 !important; display: flex !important; justify-content: center !important; align-items: center !important; gap: 10px !important; width: 100% !important; height: 42px !important; padding: 0 !important; font-size: 1rem !important; font-weight: 700 !important; color: var(--purple) !important;
+}
+
+/* Month selector wrapper */
+.artnex-month-picker {
+  position: relative !important; z-index: 1000 !important; display: inline-flex !important; flex: 0 0 auto !important; align-items: center !important;
+}
+
+/* Month button */
+.artnex-month-toggle {
+  min-width: 130px !important; padding: 6px 12px !important; border: 1.5px solid var(--orange) !important; border-radius: 14px !important; font-family: 'Poppins', sans-serif !important; font-size: 0.95rem !important; font-weight: 700 !important; color: var(--purple) !important; background: var(--cream) !important; transition: all 0.2s ease !important; cursor: pointer !important;
+}
+
+.artnex-month-toggle:hover {
+  border-color: var(--orange) !important; background: var(--orange-soft) !important;
+}
+
+.artnex-month-toggle:focus,
+.artnex-month-toggle:focus-visible {
+  box-shadow: 0 0 0 3px rgba(252, 132, 84, 0.16) !important; outline: none !important;
+}
+
+/* Custom month popup */
+.artnex-month-menu {
+  position: absolute !important; top: calc(100% + 9px) !important; left: 0 !important; z-index: 10001 !important; overflow-y: auto !important; width: 100% !important; max-height: 260px !important; padding: 6px !important; border: 1.5px solid var(--purple) !important; border-radius: 15px !important; background: var(--cream) !important; box-shadow: 0 12px 28px rgba(75, 29, 150, 0.20) !important;
+}
+
+.artnex-month-menu[hidden] {
+  display: none !important;
+}
+
+/* Every month option */
+.artnex-month-option {
+  display: block !important; width: 100% !important; padding: 8px 10px !important; border: none !important; border-radius: 10px !important; margin: 2px 0 !important; font-family: 'Poppins', sans-serif !important; font-size: 0.88rem !important; font-weight: 500 !important; text-align: left !important; color: var(--purple-dark) !important; background: transparent !important; transition: all 0.18s ease !important; cursor: pointer !important;
+}
+
+/* Month hover */
+.artnex-month-option:hover {
+  color: var(--purple-dark) !important; background: var(--orange-soft) !important;
+}
+
+/* Selected month */
+.artnex-month-option.active {
+  font-weight: 700 !important; color: #FFFFFF !important; background: var(--brand-gradient) !important;
+}
+
+/* Remove all default browser focus colors */
+.artnex-month-option:focus,
+.artnex-month-option:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--orange) !important; outline: none !important;
+}
+
+/* Year — aligned with month */
+.flatpickr-current-month input.cur-year {
+  width: 58px !important; height: 36px !important; padding: 0 !important; border: 1px solid transparent !important; border-radius: 10px !important; margin: 0 !important; font-family: 'Poppins', sans-serif !important; font-size: 1rem !important; font-weight: 700 !important; text-align: center !important; color: var(--purple) !important; background: transparent !important;
+}
+
+.flatpickr-current-month input.cur-year:focus {
+  border-color: var(--orange) !important; box-shadow: none !important; outline: none !important;
+}
+
+/* Navigation arrows */
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+  position: absolute !important; top: 50% !important; display: flex !important; justify-content: center !important; align-items: center !important; width: 28px !important; height: 32px !important; border-radius: 9px !important; color: var(--purple) !important; transition: all 0.2s ease !important; transform: translateY(-50%) !important; fill: var(--purple) !important;
+}
+
+.flatpickr-months .flatpickr-prev-month {
+  left: 3px !important;
+}
+
+.flatpickr-months .flatpickr-next-month {
+  right: 3px !important;
+}
+
+.flatpickr-months .flatpickr-prev-month:hover,
+.flatpickr-months .flatpickr-next-month:hover {
+  color: var(--orange) !important; background: var(--orange-soft) !important; fill: var(--orange) !important;
+}
+
+/* =====================================================
+   WEEKDAYS
+   ===================================================== */
+
+.flatpickr-weekdays {
+  height: 34px !important; border: none !important;
+}
+
+span.flatpickr-weekday {
+  font-family: 'Poppins', sans-serif !important; font-size: 0.75rem !important; font-weight: 600 !important; color: var(--muted) !important; background: var(--cream) !important;
+}
+
+/* =====================================================
+   DAYS
+   ===================================================== */
+
+.flatpickr-day {
+  max-width: 14.2857% !important; height: 39px !important; border: 1.5px solid transparent !important; border-radius: 11px !important; margin: 1px 0 !important; font-family: 'Poppins', sans-serif !important; font-size: 0.86rem !important; font-weight: 500 !important; line-height: 37px !important; color: var(--purple-dark) !important; background: transparent !important; transition: all 0.18s ease !important;
+}
+
+/* Hover */
+.flatpickr-day:hover {
+  border-color: var(--orange) !important; color: var(--purple-dark) !important; background: var(--orange-soft) !important;
+}
+
+/* Today */
+.flatpickr-day.today {
+  border-color: var(--orange) !important; font-weight: 700 !important; color: var(--purple) !important;
+}
+
+/* Selected date */
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+  border-color: transparent !important; font-weight: 700 !important; color: #FFFFFF !important; background: var(--brand-gradient) !important;
+}
+
+/* Other months */
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+  color: #B7A6C9 !important;
+}
+
+/* Disabled */
+.flatpickr-day.flatpickr-disabled {
+  color: #D5C9DF !important; background: transparent !important; cursor: not-allowed !important;
+}
+
+/* =====================================================
+   COMPLETE BORDER + INPUT
+   ===================================================== */
+
+.flatpickr-calendar,
+.flatpickr-calendar.open {
+  border: 1.5px solid var(--purple) !important; border-radius: 22px !important;
+}
+
+.form-card input.js-artnex-datepicker {
+  border: 1.5px solid rgba(75, 29, 150, 0.35) !important; border-radius: 16px !important; color: var(--purple-dark) !important; background: linear-gradient(135deg, #FFFFFF, var(--cream)) !important;
+}
+
+.form-card input.js-artnex-datepicker:focus {
+  border-color: var(--orange) !important; box-shadow: 0 0 0 4px rgba(252, 132, 84, 0.16) !important; outline: none !important;
+}
+
+/* Scrollbar for month list */
+.artnex-month-menu::-webkit-scrollbar {
+  width: 5px;
+}
+
+.artnex-month-menu::-webkit-scrollbar-thumb {
+  border-radius: 10px; background: var(--orange);
+}
+
+.artnex-month-menu::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .flatpickr-calendar {
+    width: 300px !important;
+  }
+
+  .artnex-month-toggle {
+    min-width: 115px !important; font-size: 0.85rem !important;
+  }
+
+  .flatpickr-current-month {
+    gap: 5px !important;
+  }
+}

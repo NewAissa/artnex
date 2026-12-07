@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit cast member{% endblock %}
+
+{% block body %}
+    <div class="form-page">
+        <div class="form-card">
+            <h1>Edit cast member</h1>
+            <p class="form-subtitle">{{ cast.fullName }} &middot; {{ cast.show.filmName }}</p>
+            {% if cast.image %}
+                <div class="current-image current-image--round">
+                    <img src="{{ asset('images/' ~ cast.image) }}" alt="{{ cast.fullName }}">
+                    <span>Current picture. Upload a new image below to replace it.</span>
+                </div>
+            {% endif %}
+            {{ form_start(f) }}
+            {{ form_widget(f) }}
+            {{ form_end(f) }}
+        </div>
+        <a class="back-link" href="{{ path('show_details', {id: cast.show.id}) }}">&laquo; Back to details</a>
+    </div>
+{% endblock %}

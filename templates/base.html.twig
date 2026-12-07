@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}ARTNEX{% endblock %} | ARTNEX Production</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/artnex-logo.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    {% block stylesheets %}
+        <link rel="stylesheet" href="{{ asset('css/artnex.css') }}">
+    {% endblock %}
+    {% block javascripts %}
+        <script src="{{ asset('js/app.js') }}" defer></script>
+    {% endblock %}
+</head>
+<body>
+    {% set route = app.request.attributes.get('_route') ?? '' %}
+
+    <header class="artnex-nav">
+        <a class="brand" href="{{ path(is_granted('ROLE_ADMIN') ? 'dashboard' : 'show_index') }}">
+            <img class="brand__logo" src="{{ asset('images/artnex-logo.png') }}" alt="ARTNEX Production">
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+
+        <nav class="nav-links" id="navLinks">
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('dashboard') }}" class="{{ route == 'dashboard' ? 'active' : '' }}">ARTNEX HOME</a>
+            {% endif %}
+
+            <a href="{{ path('show_index') }}"
+               class="{{ (route starts with 'show_' and route != 'show_add') or route starts with 'cast_' ? 'active' : '' }}">Productions</a>
+
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('show_add') }}" class="{{ route == 'show_add' ? 'active' : '' }}">Add Production</a>
+            {% endif %}
+
+            {% if app.user %}
+                <a href="{{ path('app_logout') }}" class="nav-logout">Logout</a>
+            {% else %}
+                <a href="{{ path('app_login') }}" class="nav-logout">Login</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block body %}{% endblock %}
+    </main>
+
+    <footer class="artnex-footer">
+        <span>&copy; {{ 'now'|date('Y') }} ARTNEX PRODUCTION</span>
+        <span class="artnex-footer__sep">&bull;</span>
+        <span>Movies &amp; Tv shows</span>
+    </footer>
+</body>
+</html>

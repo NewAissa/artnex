@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <div>
+            <h1>ARTNEX</h1>
+            <p class="page-subtitle">Tunisian Production Company</p>
+        </div>
+        <a class="btn btn-primary" href="{{ path('show_add') }}">+ Add Production</a>
+    </div>
+
+    {% for msg in app.flashes('notice') %}
+        <div class="flash flash-success">{{ msg }}</div>
+    {% endfor %}
+    {% for msg in app.flashes('error') %}
+        <div class="flash flash-error">{{ msg }}</div>
+    {% endfor %}
+
+    <div class="stats-grid">
+        <div class="stat-card stat-card--main">
+            <span class="stat-card__number">{{ totalShows }}</span>
+            <span class="stat-card__label">Productions</span>
+        </div>
+        <div class="stat-card stat-card--main">
+            <span class="stat-card__number">{{ totalCasts }}</span>
+            <span class="stat-card__label">Cast &amp; crew members</span>
+        </div>
+    </div>
+
+    <h2 class="section-title">Productions by type</h2>
+
+    <div class="stats-grid">
+        {% for type, count in countByType %}
+            <div class="stat-card">
+                <span class="stat-card__number">{{ count }}</span>
+                <span class="stat-card__label">{{ type }}</span>
+            </div>
+        {% endfor %}
+    </div>
+
+    <h2 class="section-title">Latest productions</h2>
+    {% if latestShows is empty %}
+        <div class="empty-state">
+            <p>No production yet.</p>
+            <a class="btn btn-primary" href="{{ path('show_add') }}">Add the first production</a>
+        </div>
+    {% else %}
+        <ul class="latest-list">
+            {% for show in latestShows %}
+                <li>
+                    <a href="{{ path('show_details', {id: show.id}) }}">
+                        <span class="latest-list__thumb">
+                            {% if show.image %}
+                                <img src="{{ asset('images/' ~ show.image) }}" alt="{{ show.filmName }}">
+                            {% else %}
+                                <span class="latest-list__placeholder"></span>
+                            {% endif %}
+                        </span>
+                        <span class="latest-list__text">
+                            <strong>{{ show.filmName }}</strong>
+                            <small>{{ show.type }} &middot; {{ show.genre }} &middot; {{ show.appearedAt|date('d M Y') }}</small>
+                        </span>
+                        <span class="latest-list__count">{{ show.casts|length }} members</span>
+
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Productions{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <div>
+            <h1>Productions</h1>
+            <p class="page-subtitle">{{ total }} production{{ total == 1 ? '' : 's' }} in the catalogue</p>
+        </div>
+        {% if is_granted('ROLE_ADMIN') %}
+            <a class="btn btn-primary" href="{{ path('show_add') }}">+ Add Production</a>
+        {% endif %}
+    </div>
+
+    {% for msg in app.flashes('notice') %}
+        <div class="flash flash-success">{{ msg }}</div>
+    {% endfor %}
+    {% for msg in app.flashes('error') %}
+        <div class="flash flash-error">{{ msg }}</div>
+    {% endfor %}
+
+    {% if shows is empty %}
+        <div class="empty-state">
+            <p>No production yet.</p>
+            {% if is_granted('ROLE_ADMIN') %}
+                <a class="btn btn-primary" href="{{ path('show_add') }}">Add the first production</a>
+            {% endif %}
+        </div>
+    {% else %}
+        <div class="show-grid">
+            {% for show in shows %}
+                <article class="show-card">
+                    <a class="show-card__media" href="{{ path('show_details', {id: show.id}) }}">
+                        {% if show.image %}
+                            <img src="{{ asset('images/' ~ show.image) }}" alt="{{ show.filmName }}">
+                        {% else %}
+                            <div class="show-card__placeholder"><span>ARTNEX</span></div>
+                        {% endif %}
+                    </a>
+
+                    <div class="show-card__body">
+                        <span class="badge">{{ show.type }}</span>
+                        <h2 class="show-card__title">{{ show.filmName }}</h2>
+                        <p class="show-card__meta">{{ show.genre }} &middot; {{ show.appearedAt|date('d M Y') }}</p>
+                        <p class="show-card__story">
+                            {% set story = show.story|trim %}
+                            {{ story|length > 110 ? story|slice(0, 110) ~ '…' : story }}
+                        </p>
+
+                        <div class="show-card__actions">
+                            <a class="btn btn-primary btn-sm" href="{{ path('show_details', {id: show.id}) }}">View details</a>
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <a class="btn btn-outline btn-sm" href="{{ path('show_edit', {id: show.id}) }}">Edit</a>
+                                <form method="post" action="{{ path('show_remove', {id: show.id}) }}"
+                                      onsubmit="return confirm('Are you sure to delete {{ show.filmName|e('js') }}?');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete_show' ~ show.id) }}">
+                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+
+        {% if totalPages > 1 %}
+            <nav class="pagination" aria-label="Pagination">
+                {% if page > 1 %}
+                    <a href="{{ path('show_index', {page: page - 1}) }}">&laquo; Previous</a>
+                {% else %}
+                    <span class="disabled">&laquo; Previous</span>
+                {% endif %}
+
+                {% for p in 1..totalPages %}
+                    {% if p == page %}
+                        <span class="active">{{ p }}</span>
+                    {% else %}
+                        <a href="{{ path('show_index', {page: p}) }}">{{ p }}</a>
+                    {% endif %}
+                {% endfor %}
+
+                {% if page < totalPages %}
+                    <a href="{{ path('show_index', {page: page + 1}) }}">Next &raquo;</a>
+                {% else %}
+                    <span class="disabled">Next &raquo;</span>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% endif %}
+{% endblock %}

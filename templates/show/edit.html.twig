@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit production{% endblock %}
+
+{% block body %}
+    <div class="form-page">
+        <div class="form-card">
+            <h1>Edit production</h1>
+            <p class="form-subtitle">{{ show.filmName }}</p>
+            {% if show.image %}
+                <div class="current-image">
+                    <img src="{{ asset('images/' ~ show.image) }}" alt="{{ show.filmName }}">
+                    <span>Current poster. Upload a new image below to replace it.</span>
+                </div>
+            {% endif %}
+            {{ form_start(f) }}
+            {{ form_widget(f) }}
+            {{ form_end(f) }}
+        </div>
+        <a class="back-link" href="{{ path('show_details', {id: show.id}) }}">&laquo; Back to details</a>
+    </div>
+{% endblock %}
