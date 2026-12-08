@@ -20,15 +20,7 @@ class ShowRepository extends ServiceEntityRepository
      * Returns only the productions of one page (newest first).
      * LIMIT / OFFSET are applied by MySQL, not by PHP or JavaScript.
      */
-    public function findPage(int $page, int $limit): array
-    {
-        return $this->createQueryBuilder('s')
-            ->orderBy('s.id', 'DESC')
-            ->setFirstResult(($page - 1) * $limit)
-            ->setMaxResults($limit)
-            ->getQuery()
-            ->getResult();
-    }
+
 
     /**
      * Total number of productions (needed to compute the number of pages).
@@ -40,4 +32,19 @@ class ShowRepository extends ServiceEntityRepository
             ->getQuery()
             ->getSingleScalarResult();
     }
+
+    /**
+ * Returns productions ordered by appearance date (newest first).
+ * Pagination is applied directly by MySQL.
+ */
+public function findPage(int $page, int $limit): array
+{
+    return $this->createQueryBuilder('s')
+        ->orderBy('s.appearedAt', 'DESC')
+        ->addOrderBy('s.id', 'DESC')
+        ->setFirstResult(($page - 1) * $limit)
+        ->setMaxResults($limit)
+        ->getQuery()
+        ->getResult();
+}
 }

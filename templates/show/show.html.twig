@@ -40,14 +40,14 @@
 
             <div class="details-actions">
                 {% if is_granted('ROLE_ADMIN') %}
-                    <a class="btn btn-outline" href="{{ path('show_edit', {id: show.id}) }}">Edit production</a>
+                    <a class="btn btn-outline" href="{{ path('show_edit', {id: show.id}) }}">Edit Show</a>
                     <form method="post" action="{{ path('show_remove', {id: show.id}) }}"
                           onsubmit="return confirm('Delete {{ show.filmName|e('js') }} and all its cast members?');">
                         <input type="hidden" name="_token" value="{{ csrf_token('delete_show' ~ show.id) }}">
-                        <button type="submit" class="btn btn-danger">Delete production</button>
+                        <button type="submit" class="btn btn-danger">Delete Show</button>
                     </form>
                 {% endif %}
-                <a class="btn btn-outline" href="{{ path('show_index') }}">&laquo; Back to productions</a>
+                <a class="btn btn-outline" href="{{ path('show_index') }}">&laquo; Back to shows</a>
             </div>
         </div>
     </section>
@@ -74,7 +74,7 @@
 
         {% if listCasts is empty %}
             <div class="empty-state">
-                <p>No cast or crew member yet for this production.</p>
+                <p>No cast or crew member yet for this show.</p>
             </div>
         {% else %}
             {% for department, specialties in departments %}

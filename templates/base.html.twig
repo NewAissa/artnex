@@ -31,10 +31,10 @@
             {% endif %}
 
             <a href="{{ path('show_index') }}"
-               class="{{ (route starts with 'show_' and route != 'show_add') or route starts with 'cast_' ? 'active' : '' }}">Productions</a>
+               class="{{ (route starts with 'show_' and route != 'show_add') or route starts with 'cast_' ? 'active' : '' }}">Shows</a>
 
             {% if is_granted('ROLE_ADMIN') %}
-                <a href="{{ path('show_add') }}" class="{{ route == 'show_add' ? 'active' : '' }}">Add Production</a>
+                <a href="{{ path('show_add') }}" class="{{ route == 'show_add' ? 'active' : '' }}">Add Show</a>
             {% endif %}
 
             {% if app.user %}

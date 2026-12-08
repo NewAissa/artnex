@@ -1,16 +1,16 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Add production{% endblock %}
+{% block title %}Add Show{% endblock %}
 
 {% block body %}
     <div class="form-page">
         <div class="form-card">
-            <h1>Add a production</h1>
+            <h1>Add a Show</h1>
             <p class="form-subtitle">Movie, short movie, series, limited series or microseries.</p>
             {{ form_start(f) }}
             {{ form_widget(f) }}
             {{ form_end(f) }}
         </div>
-        <a class="back-link" href="{{ path('show_index') }}">&laquo; Back to productions</a>
+        <a class="back-link" href="{{ path('show_index') }}">&laquo; Back to shows</a>
     </div>
 {% endblock %}

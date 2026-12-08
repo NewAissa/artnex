@@ -8,7 +8,7 @@
             <h1>ARTNEX</h1>
             <p class="page-subtitle">Tunisian Production Company</p>
         </div>
-        <a class="btn btn-primary" href="{{ path('show_add') }}">+ Add Production</a>
+        <a class="btn btn-primary" href="{{ path('show_add') }}">+ Add Show</a>
     </div>
 
     {% for msg in app.flashes('notice') %}
@@ -21,7 +21,7 @@
     <div class="stats-grid">
         <div class="stat-card stat-card--main">
             <span class="stat-card__number">{{ totalShows }}</span>
-            <span class="stat-card__label">Productions</span>
+            <span class="stat-card__label">Shows</span>
         </div>
         <div class="stat-card stat-card--main">
             <span class="stat-card__number">{{ totalCasts }}</span>
@@ -29,7 +29,7 @@
         </div>
     </div>
 
-    <h2 class="section-title">Productions by type</h2>
+    <h2 class="section-title">Shows by type</h2>
 
     <div class="stats-grid">
         {% for type, count in countByType %}
@@ -40,11 +40,11 @@
         {% endfor %}
     </div>
 
-    <h2 class="section-title">Latest productions</h2>
+    <h2 class="section-title">Latest shows</h2>
     {% if latestShows is empty %}
         <div class="empty-state">
-            <p>No production yet.</p>
-            <a class="btn btn-primary" href="{{ path('show_add') }}">Add the first production</a>
+            <p>No shows yet.</p>
+            <a class="btn btn-primary" href="{{ path('show_add') }}">Add the first show</a>
         </div>
     {% else %}
         <ul class="latest-list">
